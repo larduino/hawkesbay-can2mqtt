@@ -1,0 +1,103 @@
+title: Big Rosie
+views:
+  - title: Big Rosie
+    path: big-rosie
+    icon: mdi:lightning-bolt-circle
+    cards:
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.big_rosie_load_watts
+            name: Big Rosie Load
+            unit: W
+            min: 0
+            max: 7000
+            needle: true
+            severity:
+              green: 0
+              yellow: 4500
+              red: 6000
+          - type: gauge
+            entity: sensor.smartshunt_hq23307vrck_voltage
+            name: Battery Voltage
+            unit: V
+            min: 44
+            max: 60
+            needle: true
+            severity:
+              green: 52
+              yellow: 48
+              red: 44
+
+      - type: entities
+        title: Big Rosie Inverter Status
+        show_header_toggle: false
+        state_color: true
+        entities:
+          - entity: sensor.big_rosie_status
+            name: Inverter Status
+            icon: mdi:state-machine
+          - entity: sensor.big_rosie_load_watts
+            name: Total Output Load (L1+L2)
+            icon: mdi:lightning-bolt
+          - entity: sensor.big_rosie_l1_watts
+            name: L1 Load
+            icon: mdi:flash
+          - entity: sensor.big_rosie_l2_watts
+            name: L2 Load
+            icon: mdi:flash
+          - type: divider
+          - entity: sensor.big_rosie_l1_voltage
+            name: L1 Output Voltage
+            icon: mdi:sine-wave
+          - entity: sensor.big_rosie_l2_voltage
+            name: L2 Output Voltage
+            icon: mdi:sine-wave
+          - entity: sensor.big_rosie_l1_l2_voltage
+            name: L1-L2 Output Voltage
+            icon: mdi:sine-wave
+          - type: divider
+          - entity: sensor.big_rosie_fet_temperature
+            name: Inverter FET Temp
+            icon: mdi:thermometer-high
+          - entity: sensor.big_rosie_transformer_temperature
+            name: Transformer Temp
+            icon: mdi:thermometer
+          - entity: sensor.big_rosie_battery_temp
+            name: Battery Temp
+            icon: mdi:battery-thermometer
+
+      - type: entities
+        title: Big Rosie AC Input (Grid / Generator)
+        show_header_toggle: false
+        entities:
+          - entity: sensor.big_rosie_input_watts
+            name: Input Power
+            icon: mdi:generator-portable
+          - entity: sensor.big_rosie_input_voltage
+            name: Input Voltage
+            icon: mdi:sine-wave
+          - entity: sensor.big_rosie_input_amps
+            name: Input Current
+            icon: mdi:current-ac
+          - entity: sensor.big_rosie_input_frequency
+            name: Input Frequency
+            icon: mdi:waveform
+
+      - type: entities
+        title: Dual Inverter & Battery Overview
+        show_header_toggle: false
+        entities:
+          - entity: sensor.big_rosie_load_watts
+            name: Big Rosie Load
+          - entity: sensor.rosie_load_watts
+            name: Little Rosie Load
+          - entity: sensor.total_inverter_power_watts
+            name: Total Inverter Power
+          - type: divider
+          - entity: sensor.smartshunt_hq23307vrck_current
+            name: SmartShunt Current
+          - entity: sensor.smartshunt_hq23307vrck_watts
+            name: SmartShunt Watts
+          - entity: sensor.smartshunt_hq23307vrck_battery
+            name: Battery SOC
